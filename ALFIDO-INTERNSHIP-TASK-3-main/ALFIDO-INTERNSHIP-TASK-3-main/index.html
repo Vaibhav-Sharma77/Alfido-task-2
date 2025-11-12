@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Changer Magic</title>
+
+  <!-- 
+    -------------------------------------------------------
+    Task 3: JavaScript Event Handling (Creative Version)
+    Objective: When the user clicks the button,
+               the background color changes randomly
+               with animated transitions and a color code display.
+    -------------------------------------------------------
+  -->
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.8s ease;
+      background: linear-gradient(45deg, #74ebd5, #ACB6E5);
+    }
+
+    h1 {
+      color: #222;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    button {
+      background-color: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff4757;
+      transform: scale(1.1);
+    }
+
+    .color-box {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      font-weight: bold;
+      color: #333;
+      letter-spacing: 1px;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 14px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 Click to Change the Background!</h1>
+  <button id="colorBtn">Change Color</button>
+  <div class="color-box" id="colorCode">Current Color: #74EBD5</div>
+
+  <footer>Task 3 – JavaScript Event Handling | By Bhavana R</footer>
+
+  <script>
+    // Generate random color in hex
+    function randomColor() {
+      const letters = "0123456789ABCDEF";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    // Handle button click
+    document.getElementById("colorBtn").addEventListener("click", () => {
+      const color1 = randomColor();
+      const color2 = randomColor();
+      document.body.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+      document.getElementById("colorCode").textContent = `Current Colors: ${color1} → ${color2}`;
+    });
+  </script>
+</body>
+</html>
+
